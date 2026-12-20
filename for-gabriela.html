@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c080f">
+<meta name="theme-color" content="#080c17">
 <meta name="robots" content="noindex,nofollow">
 <title>For Gabriela ♡</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0c080f}
-body{background:radial-gradient(ellipse at 50% 43%,#291020 0%,#160b19 35%,#0c080f 74%)}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080c17}
+body{background:radial-gradient(ellipse at 50% 43%,#15244a 0%,#0d1428 35%,#080c17 74%)}
 .stage{position:relative;width:100%;height:100%;height:100dvh;display:block;padding:0;border:0;background:transparent;cursor:pointer;color:#fff;appearance:none;-webkit-tap-highlight-color:transparent;overflow:hidden;touch-action:manipulation}
-.stage:focus-visible{outline:2px solid #f9a5c2;outline-offset:-8px}
+.stage:focus-visible{outline:2px solid #5883e1;outline-offset:-8px}
 canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
-.message{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);width:90%;margin:0;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(33px,8.7vw,69px);letter-spacing:-.06em;line-height:1.1;color:#fff0f5;text-shadow:0 0 12px #fd8bb8,0 0 38px #d75699;pointer-events:none;animation:appear 1.5s ease-out both}
+.message{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);width:90%;margin:0;text-align:center;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(33px,8.7vw,69px);letter-spacing:-.06em;line-height:1.1;color:#e5edff;text-shadow:0 0 12px #85a6f2,0 0 38px #5883e1;pointer-events:none;animation:appear 1.5s ease-out both}
 @keyframes appear{0%{opacity:0;filter:blur(8px);transform:translate(-50%,-47%)}55%{opacity:0}100%{opacity:1;filter:blur(0);transform:translate(-50%,-50%)}}
 @media(prefers-reduced-motion:reduce){.message{animation:none}}
 </style>
@@ -47,11 +47,11 @@ function heart(t,s=1){
  const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
  return [cx+x*unit*s,cy-y*unit*s];
 }
-function light(x,y,r,a,color="#ffb1cd"){
+function light(x,y,r,a,color="#5883e1"){
  ctx.globalAlpha=Math.max(0,Math.min(1,a));ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
 }
 function cross(x,y,r,a){
- ctx.save();ctx.translate(x,y);ctx.globalAlpha=a;ctx.fillStyle="#fff0ed";ctx.beginPath();
+ ctx.save();ctx.translate(x,y);ctx.globalAlpha=a;ctx.fillStyle="#dce8ff";ctx.beginPath();
  ctx.moveTo(0,-r);ctx.quadraticCurveTo(.13*r,-.13*r,r,0);ctx.quadraticCurveTo(.13*r,.13*r,0,r);ctx.quadraticCurveTo(-.13*r,.13*r,-r,0);ctx.quadraticCurveTo(-.13*r,-.13*r,0,-r);ctx.fill();ctx.restore()
 }
 function burst(){
@@ -70,17 +70,17 @@ function draw(now){
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
  // The glow breathes softly behind the heart.
  const glow=ctx.createRadialGradient(cx,cy,5,cx,cy,unit*19);
- glow.addColorStop(0,"rgba(133,35,83,.026)");glow.addColorStop(.5,"rgba(172,47,104,.065)");glow.addColorStop(1,"rgba(172,47,104,0)");
+ glow.addColorStop(0,"rgba(88,131,225,.026)");glow.addColorStop(.5,"rgba(88,131,225,.085)");glow.addColorStop(1,"rgba(88,131,225,0)");
  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
  for(const p of starfield){
  const a=p.a*(.6+.4*Math.sin(t*.65+p.p));
- light(p.x*w,p.y*h,p.s,a,"#e5b4c8")
+ light(p.x*w,p.y*h,p.s,a,"#8bacf0")
  }
  // A single continuously traced, luminous heart.
  ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.globalAlpha=.28+.22*pop;
  const grad=ctx.createLinearGradient(cx-unit*15,cy-unit*11,cx+unit*15,cy+unit*15);
- grad.addColorStop(0,"#fbb5ce");grad.addColorStop(.45,"#f372ac");grad.addColorStop(1,"#c54883");
- ctx.strokeStyle=grad;ctx.shadowColor="#f15ea5";ctx.shadowBlur=22;ctx.lineWidth=2.5;
+ grad.addColorStop(0,"#9ab7f8");grad.addColorStop(.45,"#5883e1");grad.addColorStop(1,"#426abf");
+ ctx.strokeStyle=grad;ctx.shadowColor="#5883e1";ctx.shadowBlur=22;ctx.lineWidth=2.5;
  ctx.beginPath();const n=420;
  for(let i=0;i<=Math.floor(n*reveal);i++){const [x,y]=heart(i/n*TAU,beat);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
  ctx.stroke();ctx.restore();
@@ -89,14 +89,14 @@ function draw(now){
  if(p.t/TAU>reveal)continue;
  const phase=p.offset*.012+Math.sin(t*.8+p.p)*.012;
  const [x,y]=heart(p.t,beat+phase);
- light(x,y,p.size,p.a*(.8+.2*Math.sin(t+p.p)),"#ec6fa6")
+ light(x,y,p.size,p.a*(.8+.2*Math.sin(t+p.p)),"#5883e1")
  }
  for(const p of points){
  if(p.t/TAU>reveal)continue;
  const pulse=.72+.28*Math.sin(t*1.9+p.p);
  const s=beat+p.offset*.008+Math.sin(t*.8+p.p)*p.drift*.012;
  const [x,y]=heart(p.t,s);
- light(x,y,p.size,p.a*pulse,p.a>.73?"#ffe4ef":"#ff8fbe")
+ light(x,y,p.size,p.a*pulse,p.a>.73?"#adc7ff":"#5883e1")
  }
  for(let i=0;i<8;i++){
  const angle=(i*TAU/8+.14+t*.10)%TAU;
