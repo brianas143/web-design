@@ -1,8 +1,8 @@
 """
-a bouquet, written in code (v2) — the blue edition for Gabriela.
+a bouquet, written in code (v2) — for Gabriela, in the original colors.
 
 Adapted from the Python bouquet supplied by the user, credited in the
-original to Red Ivan Clay. Recolored using Gabriela's reference #5883E1.
+original to Red Ivan Clay. The original v2 flower, leaf and wrapping palettes are retained.
 
 space = pause spin | + / - = speed | r = reverse | q = quit
 Set BOUQUET_TO, BOUQUET_FROM, BOUQUET_MESSAGE, BOUQUET_INTRO, BOUQUET_FPS,
@@ -49,45 +49,45 @@ RESET = "\033[0m"
 def palette(*hexes):
     return tuple(tuple(bytes.fromhex(h)) for h in hexes)
 
-# Several cool-blue ramps, including the exact reference #5883E1.
-DAISY_WHITE = palette("45608e","6d94d4","91b8f5","b3cfff","d4e6ff","eff7ff")
-ASTER = palette("1e3266","324c99","456bc4","5883e1","86acff","b8d4ff")
-ROSE_RED = palette("172b62","27458d","3a5eb9","5883e1","79a1f5","a9c4ff","d4e3ff")
-ROSE_BLUSH = palette("283c73","4663a7","5883e1","7295ec","a7c3ff","cee0ff","eef5ff")
-ROSE_PEACH = palette("244a78","3d689f","5288ce","659bdf","8fbdf4","b1d7ff","e6f3ff")
-ROSE_LAV = palette("202b5c","35458d","4b62b8","657cd7","8498ec","afbfff","d7e2ff")
-ROSE_CORAL = palette("1c3972","3156a2","4272d0","5883e1","78a8ff","aac9ff","cfdeff")
-SUN_PETAL = palette("213d70","3b60a6","5883e1","7da2ed","aac3ff","d7e5ff")
-SUN_CENTER = palette("172a57","244483","3a5faf","5883e1","7ba1ee","abc3ff")
-GOLD_CENTER = palette("294a85","4569b1","5883e1","9ebdff","d9e8ff")
-SAKURA_PAL = palette("355187","4b73c1","5883e1","88a9f4","a9caff","d1e2ff","f1f7ff")
-SAKURA_CENTER = palette("263f81","405db0","5883e1","8caff8","bed6ff")
-LILY_PINK = palette("234382","395eb4","5883e1","7b9ef3","a3c4ff","cbe0ff","eaf3ff")
-LILY_WHITE = palette("5274a8","7b9dd3","9cbbec","bed6ff","dbe9ff","f4f9ff")
-LILY_CENTER = palette("29396b","3c5696","5883e1","98b6ee","ddeaff")
-TULIP_RED = ROSE_RED
-TULIP_PINK = ROSE_BLUSH
-TULIP_YELLOW = ROSE_PEACH
-TULIP_PURPLE = ROSE_LAV
-BLUE = palette("1b3569","2c519e","4270c9","5883e1","7ea5f8","adcaff","deebff")
-LAVENDER = palette("233568","354c93","546fc0","7289df","a2b6ff","ccd9ff")
-GREENS = palette("0d203b","152d4f","1f3e62","2a507f","3c68a0","4b7ab8","6496d0","92b9ed")
-EUCALYPTUS = palette("142d49","214266","315982","3c6a99","4f82b5","73a5d9","8fbce9","b9d8f9")
-CORE_GREEN = palette("101b35","172c4a","213961","284875","345988","3e6ca0")
-PAPER_PINK = palette("3a5794","5377b9","7197d8","88acef","a3c2f9","c3daff","e8f0ff")
-PAPER_LAV = palette("29467d","4169a6","5883e1","7fa3e9","a7c4fb","cfe1ff","e8f0ff")
-PAPER_CREAM = palette("45648f","6a8ab9","88ace2","b0ccff","d3e5ff","f0f6ff")
-TISSUE = palette("37588c","527abe","7297e1","a8c6ff","d6e6ff","f0f7ff")
-TISSUE_LAV = palette("263c76","3c5396","5770c0","7890da","a2b5f4","d4e0ff")
-RIBBON = palette("182751","254482","355cac","5883e1","80a3f3","adcaff","dce9ff")
-HEART_PRINT = palette("456bc1","5883e1","91b5ff","d2e3ff")
-TWINE = palette("34517d","557dbb","83a6dd","bbd6ff")
-TAG_PAL = palette("416196","6f94cf","98bbf7","c3dbff","eaf4ff")
-CUT_END = palette("537eb5","83a9e2","c4ddff")
-HEART_COLORS = palette("3456a5","5883e1","7297ee","93b8ff","bed5ff","e6f0ff")
-PETAL_COLORS = palette("3d5e9d","5883e1","86a8f1","a8c8ff","cee2ff","eaf4ff")
-MSG_COLORS = palette("5883e1","7ba2f8","a4c4ff","d9e8ff","f0f6ff","d9e8ff","a4c4ff","7ba2f8")
-STARS = palette("2a4779","6489bd","a7c5f7","e9f4ff")
+# Original xterm-256 flower palettes converted to RGB.
+DAISY_WHITE = palette("808080","a8a8a8","c6c6c6","e4e4e4","eeeeee","ffffff")
+ASTER = palette("5f0087","875faf","8787af","af87d7","d7afff","d7d7ff")
+ROSE_RED = palette("5f0000","870000","af005f","d7005f","ff005f","ff5f87","ff87af")
+ROSE_BLUSH = palette("875f5f","af5f87","d787af","d7afaf","ffafaf","ffd7d7","ffffff")
+ROSE_PEACH = palette("af5f00","d75f00","d78700","ff875f","ffaf5f","ffaf87","ffd7af")
+ROSE_LAV = palette("5f0087","875faf","8787af","af87d7","afafff","d7afff","d7d7ff")
+ROSE_CORAL = palette("870000","af0000","d70000","d75f00","ff5f5f","ff875f","ffaf87")
+SUN_PETAL = palette("af5f00","d78700","d7af00","ffaf00","ffd700","ffff5f")
+SUN_CENTER = palette("5f0000","5f5f00","875f00","875f00","af5f00","af8700")
+GOLD_CENTER = palette("875f00","af8700","d7af00","ffaf00","ffd700")
+SAKURA_PAL = palette("af5f87","d75f87","d787af","ff87af","ffafd7","ffd7d7","ffffff")
+SAKURA_CENTER = palette("87005f","af005f","d70087","ff0087","ffd7af")
+LILY_PINK = palette("87005f","af005f","d7005f","ff5faf","ff87af","ffafd7","ffd7ff")
+LILY_WHITE = palette("af8787","d7afaf","d7d7af","ffd7d7","ffffd7","ffffff")
+LILY_CENTER = palette("878700","af8700","d78700","ffaf00","ffd700")
+TULIP_RED = palette("5f0000","870000","af0000","d70000","ff0000","ff5f5f")
+TULIP_PINK = palette("af5f87","d75f87","ff5faf","ff87af","ffafd7","ffd7ff")
+TULIP_YELLOW = palette("af8700","d7af00","ffaf00","ffd700","ffff00","ffffaf")
+TULIP_PURPLE = palette("5f0087","8700af","875faf","af5fd7","af87d7","d7afff")
+BLUE = palette("5f5faf","5f87d7","5f87ff","5fafff","87afff","87d7ff","afd7ff")
+LAVENDER = palette("5f0087","5f00af","875faf","875fd7","af5fd7","af87d7","d7afff")
+GREENS = palette("005f00","008700","008700","00af00","00af5f","5faf5f","5fd75f","87d787")
+EUCALYPTUS = palette("005f00","008700","00875f","00af5f","5f875f","5faf87","87af5f","87af87","87d787")
+CORE_GREEN = palette("005f00","005f00","005f5f","008700","00875f","00af00")
+PAPER_PINK = palette("875f5f","af5f87","d75f87","d78787","ff87af","ffafaf","ffd7d7")
+PAPER_LAV = palette("875faf","8787af","af87d7","afafd7","d7afff","d7d7ff","ffd7ff")
+PAPER_CREAM = palette("87875f","af875f","afaf87","d7af87","d7d7af","ffd7af","ffffd7","ffffff")
+TISSUE = palette("af8787","d787af","d7afaf","ffafd7","ffd7d7","ffd7ff","ffffff")
+TISSUE_LAV = palette("875faf","8787af","af87d7","afafff","d7afff","d7d7ff","ffd7ff")
+RIBBON = palette("5f0000","870000","af0000","d70000","ff005f","ff5f87","ffafaf","ffffff")
+HEART_PRINT = palette("87005f","af005f","d7005f","ff005f")
+TWINE = palette("875f00","af875f","d7af87","ffd7af")
+TAG_PAL = palette("af875f","d7af87","d7d7af","ffd7af","ffffd7","ffffff")
+CUT_END = palette("afd7af","d7d7af","ffffd7")
+HEART_COLORS = palette("d7005f","ff005f","ff5f87","ff5faf","ff87af","ffafd7")
+PETAL_COLORS = palette("d787af","ff87af","ffafaf","ffafd7","ffd7d7","ffd7ff")
+MSG_COLORS = palette("d7005f","d75f87","ff5faf","ff87af","ffafd7","ffd7ff","ffafd7","ff87af","ff5faf","d75f87")
+STARS = palette("585858","9e9e9e","d0d0d0","ffffff")
 
 PIVOT_Y, TOP_Y, INV_2PI, AMBIENT = 0.22, 1.06, 1/(2*math.pi), 0.34
 CEN, DOME, CORE_R, NECK, STEM_CUT = (0.0,0.14,0.0), 0.68, 0.50, (0,-0.10,0), 0.24
